@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>2027 Stool Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="2027 Stool Tracker home">
+      <span class="brand-mark">◒</span>
+      <span>daily log<span class="brand-year"> / 2027</span></span>
+    </a>
+    <button id="exportBtn" class="button button-quiet" type="button">Export data</button>
+  </header>
+
+  <main class="app-shell">
+    <section class="intro">
+      <p class="eyebrow">YOUR YEAR, IN REVIEW</p>
+      <h1>A little more in the know.</h1>
+      <p class="subhead">A simple, private place to keep track of your daily stools.</p>
+    </section>
+
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-page="dailyPage" type="button">Daily log</button>
+      <button class="tab" data-page="calendarPage" type="button">Calendar</button>
+      <button class="tab" data-page="summaryPage" type="button">Yearly summary</button>
+    </nav>
+
+    <section id="dailyPage" class="page active">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">DAILY ENTRY</p>
+          <h2 id="dailyDateHeading">January 1, 2027</h2>
+        </div>
+        <label class="date-control">Choose date
+          <input id="dailyDate" type="date" min="2027-01-01" max="2027-12-31">
+        </label>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Stool entries</h3>
+            <p class="muted">Add each stool separately. You can log more than one per day.</p>
+          </div>
+          <span id="entryCount" class="count-pill">0 entries</span>
+        </div>
+        <div id="entriesList" class="entries-list"></div>
+        <button id="addEntryBtn" class="button button-outline add-button" type="button">
+          <span aria-hidden="true">＋</span> Add another stool
+        </button>
+        <div class="day-total">
+          <div>
+            <span class="muted small">DAILY SIZE TOTAL</span>
+            <strong id="dailyTotal">0.00</strong>
+          </div>
+          <span id="dailyTotalLabel" class="total-label">No entries yet</span>
+        </div>
+      </div>
+      <p class="privacy-note"><span aria-hidden="true">⌑</span> Your entries are saved in this browser on this device. Export a backup if you want to keep a copy.</p>
+    </section>
+
+    <section id="calendarPage" class="page">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE BIG PICTURE</p>
+          <h2>2027 calendar</h2>
+        </div>
+        <p class="muted small">Select a day to see its entries.</p>
+      </div>
+      <div class="calendar-toolbar">
+        <button id="prevMonth" class="icon-button" type="button" aria-label="Previous month">←</button>
+        <h3 id="monthTitle">January 2027</h3>
+        <button id="nextMonth" class="icon-button" type="button" aria-label="Next month">→</button>
+      </div>
+      <div class="panel calendar-panel">
+        <div class="weekdays" aria-hidden="true">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+        <div id="calendarGrid" class="calendar-grid"></div>
+        <div class="legend">
+          <span>No entry</span>
+          <span class="legend-swatches">
+            <i class="swatch" style="--swatch:#f1e9df"></i>
+            <i class="swatch" style="--swatch:#dfcbb5"></i>
+            <i class="swatch" style="--swatch:#c29d79"></i>
+            <i class="swatch" style="--swatch:#956d4c"></i>
+            <i class="swatch" style="--swatch:#62452f"></i>
+          </span>
+          <span>Higher total</span>
+        </div>
+        <p class="muted tiny">Color intensity is based on the sum of recorded stool-size values for that day.</p>
+      </div>
+      <div id="selectedDayPanel" class="panel selected-day-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">SELECTED DAY</p><h3 id="selectedDayTitle">Choose a date</h3></div>
+          <button id="openSelectedDay" class="button button-quiet" type="button">Open daily log →</button>
+        </div>
+        <div id="selectedDayDetails" class="muted">Select a calendar day to see its entries.</div>
+      </div>
+    </section>
+
+    <section id="summaryPage" class="page">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE YEAR AT A GLANCE</p><h2>2027 summary</h2></div>
+        <span class="year-chip">JAN — DEC 2027</span>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-label">TOTAL STOOLS</span><strong id="statStools">0</strong><span class="stat-foot">entries recorded</span></article>
+        <article class="stat-card"><span class="stat-label">DAYS LOGGED</span><strong id="statDays">0</strong><span class="stat-foot">out of 365 days</span></article>
+        <article class="stat-card"><span class="stat-label">AVG. DAILY SIZE</span><strong id="statAverage">0.00</strong><span class="stat-foot">per calendar day</span></article>
+        <article class="stat-card"><span class="stat-label">MOST ACTIVE MONTH</span><strong id="statMonth" class="stat-month">—</strong><span id="statMonthFoot" class="stat-foot">no entries yet</span></article>
+      </div>
+      <div class="panel summary-panel">
+        <div class="panel-heading"><div><h3>Monthly activity</h3><p class="muted">Total recorded stool-size value per month.</p></div></div>
+        <div id="monthlyChart" class="monthly-chart"></div>
+      </div>
+      <div class="panel summary-panel">
+        <div class="panel-heading"><div><h3>Bristol stool types</h3><p class="muted">Distribution of all recorded entries.</p></div></div>
+        <div id="bristolSummary" class="bristol-summary"></div>
+        <p class="muted tiny">The Bristol Stool Chart is a descriptive tracking tool, not a diagnosis.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Made for your 2027 records · Keep it simple, keep it yours.</footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
